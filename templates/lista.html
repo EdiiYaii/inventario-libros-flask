@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>{{ proyecto.TITULO }}</h1>
+<div class="barra">
+  <p class="totales"><strong>{{ registros }}</strong> {{ 'registro' if registros == 1 else 'registros' }}
+    <span aria-hidden="true">·</span>
+    <strong>{{ unidades }}</strong> {{ 'unidad' if unidades == 1 else 'unidades' }}</p>
+  {% if bajas %}
+    <a href="{{ url_for('listar') }}">Ver todos</a>
+  {% else %}
+    <a href="{{ url_for('listar', bajas=1) }}">Ver existencias bajas</a>
+  {% endif %}
+</div>
+{% if bajas %}<p class="subtitulo">Existencias bajas · De 0 a 2 unidades</p>{% endif %}
+<div class="tabla">
+<table aria-label="{{ 'Existencias bajas' if bajas else proyecto.TITULO }}">
+  <thead><tr><th scope="col">{{ proyecto.NOMBRE }}</th><th scope="col">{{ proyecto.DETALLE }}</th>
+    <th scope="col" class="cantidad">Cantidad</th><th scope="col">Acción</th></tr></thead>
+  <tbody>
+  {% for articulo in filas %}
+    <tr><td>{{ articulo.nombre }}</td><td>{{ articulo.detalle }}</td>
+      <td class="cantidad">{{ articulo.cantidad }}</td>
+      <td><a href="{{ url_for('guardar', id=articulo.id) }}" aria-label="Editar {{ articulo.nombre }}">Editar</a></td></tr>
+  {% else %}
+    <tr><td colspan="4">{{ 'No hay libros con existencias bajas.' if bajas else 'Aún no hay libros registrados.' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

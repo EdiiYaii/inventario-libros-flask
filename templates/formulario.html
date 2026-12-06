@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set titulo = 'Editar artículo' if editando else 'Registrar artículo' %}
+{% block title %}{{ titulo }} · {{ proyecto.TITULO }}{% endblock %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {% for error in form.csrf_token.errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+  {% for campo in [form.nombre, form.detalle, form.cantidad] %}
+    <div class="campo">
+      {{ campo.label }}
+      {{ campo(aria_invalid='true' if campo.errors else 'false', aria_describedby=campo.id ~ '-error' if campo.errors else false) }}
+      {% if campo.errors %}<p class="error" id="{{ campo.id }}-error">{{ campo.errors | join(' ') }}</p>{% endif %}
+    </div>
+  {% endfor %}
+  <div class="acciones"><button class="boton" type="submit">Guardar</button>
+    <a href="{{ url_for('listar') }}">Cancelar</a></div>
+</form>
+{% endblock %}

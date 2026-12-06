@@ -1,0 +1,31 @@
+:root { font: 17px/1.5 system-ui, sans-serif; color: #192d36; background: #f6f4ee; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #183b42; color: white; }
+nav, main { width: min(100% - 2rem, 62rem); margin: auto; }
+nav, .barra, .acciones { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
+nav { padding: 1rem 0; }
+main { padding: 2rem 0 4rem; }
+h1 { font: 700 clamp(2.1rem, 5vw, 3.45rem)/1.1 Georgia, serif; margin: .6rem 0 1.4rem; }
+a { color: #155957; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid #b55a1c; outline-offset: 4px; }
+.marca { color: white; font-weight: 700; text-decoration: none; }
+.boton { display: inline-block; border: 0; border-radius: .3rem; background: #1a5b54; color: white; padding: .58rem 1rem; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+nav .boton { background: #e7f2e6; color: #183b42; }
+.totales, .subtitulo { margin: .25rem 0; }
+.totales span { margin: 0 .4rem; }
+.tabla { overflow-x: auto; margin-top: 1rem; border: 1px solid #d8ded7; border-radius: .5rem; }
+table { background: white; width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid #d8ded7; overflow-wrap: anywhere; }
+th { background: #e7efea; }
+tr:last-child td { border-bottom: 0; }
+.cantidad { text-align: right; }
+.aviso { background: #e2f1e6; border-left: 4px solid #1a5b54; padding: .65rem 1rem; }
+form { max-width: 35rem; background: white; padding: 1.4rem; border: 1px solid #d8ded7; border-radius: .5rem; }
+.campo { margin-bottom: 1rem; }
+label { display: block; font-weight: 700; margin-bottom: .25rem; }
+input { display: block; width: 100%; border: 1px solid #899d9c; border-radius: .25rem; padding: .5rem .65rem; font: inherit; }
+input[aria-invalid=true] { border-color: #a22429; }
+.error { color: #a22429; margin: .35rem 0 0; }
+.acciones { justify-content: flex-start; gap: 1rem; }
